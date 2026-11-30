@@ -1,8 +1,4 @@
-QUESTIONS = ["How satisfied are you with the course?",
-             "How clear were the lessons?",
-             "How useful were the exercises?"]
-
-
+QUESTIONS = ["How satisfied are you with the course?", "How clear were the lessons?","How useful were the exercises?"]
 class SurveyResponse:
     def __init__(self, group, ratings):
         self.__group = group
@@ -10,7 +6,6 @@ class SurveyResponse:
 
     def get_group(self):
         return self.__group
-
     def get_ratings(self):
         return self.__ratings
 
@@ -24,22 +19,18 @@ class SurveyResponse:
                 return False
         return True
 
-
 class SurveyAnalyzer:
     def __init__(self):
-        self.responses = {
-            "1": SurveyResponse("A", [5, 4, 3]),
-            "2": SurveyResponse("A", [3, 4, 5]),
-            "3": SurveyResponse("B", [2, 3, 4])
-        }
+        self.responses = {"1": SurveyResponse("A", [5, 4, 3]),  "2": SurveyResponse("A", [3, 4, 5]),"3": SurveyResponse("B", [2, 3, 4]) }
 
     def by_group(self, group):
         found = []
         for response in self.responses.values():
             if response.get_group().lower() == group.lower():
+              {
                 found.append(response)
+              }
         return found
-
 
 def read_ratings():
     ratings = []
@@ -47,17 +38,17 @@ def read_ratings():
         print(question)
         rating = input("Enter a number from 1 to 5: ").strip()
         while rating not in ["1", "2", "3", "4", "5"]:
+          {
             rating = input("Invalid rating. Enter 1 to 5: ").strip()
+          }
         ratings.append(int(rating))
     return ratings
-
 
 def question_ratings(responses, question):
     ratings = []
     for response in responses:
         ratings.append(response.get_ratings()[question])
     return ratings
-
 
 def show_stats(responses):
     if len(responses) == 0:
@@ -70,7 +61,6 @@ def show_stats(responses):
         print("Average:", round(sum(ratings) / len(ratings), 2))
         for rating in range(1, 6):
             print("Rating", rating, "count:", ratings.count(rating))
-
 
 def compare(analyzer):
     first = input("First group: ").strip()
@@ -87,7 +77,6 @@ def compare(analyzer):
         print(first, "average:", round(avg1, 2))
         print(second, "average:", round(avg2, 2))
         print("First minus second:", round(avg1 - avg2, 2))
-
 
 def change(responses, choice):
     response_id = input("Response ID: ").strip()
