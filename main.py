@@ -2,11 +2,7 @@ from survey_response import SurveyResponse
 from survey_analyzer import SurveyAnalyzer
 
 
-QUESTIONS = ["How satisfied are you with the course?",
-             "How clear were the lessons?",
-             "How useful were the exercises?"]
-
-
+QUESTIONS = ["How satisfied are you with the course?","How clear were the lessons?","How useful were the exercises?"]
 def read_ratings():
     ratings = []
     for question in QUESTIONS:
@@ -16,28 +12,21 @@ def read_ratings():
             rating = input("Invalid rating. Enter 1 to 5: ").strip()
         ratings.append(int(rating))
     return ratings
-
-
 def question_ratings(responses, question):
     ratings = []
     for response in responses:
         ratings.append(response.get_ratings()[question])
     return ratings
-
-
 def show_stats(responses):
     if len(responses) == 0:
         print("No responses.")
         return
-
     for i in range(3):
         ratings = question_ratings(responses, i)
         print(QUESTIONS[i])
         print("Average:", round(sum(ratings) / len(ratings), 2))
         for rating in range(1, 6):
             print("Rating", rating, "count:", ratings.count(rating))
-
-
 def compare(analyzer):
     first = input("First group: ").strip()
     second = input("Second group: ").strip()
@@ -53,8 +42,6 @@ def compare(analyzer):
         print(first, "average:", round(avg1, 2))
         print(second, "average:", round(avg2, 2))
         print("First minus second:", round(avg1 - avg2, 2))
-
-
 def change(responses, choice):
     response_id = input("Response ID: ").strip()
     if not response_id:
@@ -77,8 +64,6 @@ def change(responses, choice):
             print("Response recorded.")
         else:
             print("Enter a group name.")
-
-
 def show_matches(responses):
     print("Enter the minimum rating for each question.")
     minimums = read_ratings()
@@ -93,8 +78,6 @@ def show_matches(responses):
             ratings = question_ratings(matches, i)
             print(QUESTIONS[i])
             print("Average:", round(sum(ratings) / len(ratings), 2))
-
-
 analyzer = SurveyAnalyzer()
 while True:
     print()
@@ -106,7 +89,6 @@ while True:
     print("6. Filter")
     print("0. Exit")
     choice = input("Choice: ").strip()
-
     if choice == "0":
         break
     elif choice in ["1", "2", "3"]:
