@@ -101,7 +101,6 @@ def change(responses, choice):
         else:
             print("Enter a group name.")
 
-
 def show_matches(responses):
     print("Enter the minimum rating for each question.")
     minimums = read_ratings()
@@ -116,7 +115,6 @@ def show_matches(responses):
             ratings = question_ratings(matches, i)
             print(QUESTIONS[i])
             print("Average:", round(sum(ratings) / len(ratings), 2))
-
 
 analyzer = SurveyAnalyzer()
 while True:
