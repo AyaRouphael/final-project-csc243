@@ -15,11 +15,7 @@ class SurveyAnalyzer:
                     ratings = [int(fields[2]), int(fields[3]), int(fields[4])]
                     self.responses[response_id] = SurveyResponse(group, ratings)
         except FileNotFoundError:
-            self.responses = {
-                "1": SurveyResponse("A", [5, 4, 3]),
-                "2": SurveyResponse("A", [3, 4, 5]),
-                "3": SurveyResponse("B", [2, 3, 4])
-            }
+            self.responses ={"1": SurveyResponse("A", [5, 4, 3])"2": SurveyResponse("A", [3, 4, 5]),"3": SurveyResponse("B", [2, 3, 4]}
             self.save_responses()
 
     def save_responses(self):
